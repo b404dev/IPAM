@@ -1,0 +1,323 @@
+[
+  {
+    "ip": "192.0.2.1",
+    "mac": "64:d1:54:00:00:01",
+    "vendor": "MikroTik",
+    "name": "router",
+    "hostname": "gateway",
+    "tags": [
+      "infra"
+    ],
+    "reserved": true,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 42,
+    "rtt_ms": 1.1,
+    "ports": [
+      53,
+      80,
+      443
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.10",
+    "mac": "bc:24:11:00:00:01",
+    "vendor": "Proxmox",
+    "name": "pve-01",
+    "hostname": "pve-01.local",
+    "tags": [
+      "infra",
+      "proxmox"
+    ],
+    "reserved": true,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 40,
+    "rtt_ms": 0.3,
+    "ports": [
+      22,
+      8006
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.11",
+    "mac": "bc:24:11:00:00:02",
+    "vendor": "Proxmox",
+    "name": "pve-02",
+    "hostname": "pve-02.local",
+    "tags": [
+      "infra",
+      "proxmox"
+    ],
+    "reserved": true,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 38,
+    "rtt_ms": 0.4,
+    "ports": [
+      22,
+      8006
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.12",
+    "mac": "bc:24:11:00:00:03",
+    "vendor": "Proxmox",
+    "name": "pve-03",
+    "hostname": "pve-03.local",
+    "tags": [
+      "compute"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 21,
+    "rtt_ms": 0.2,
+    "ports": [
+      22,
+      8006
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.20",
+    "mac": "00:11:32:00:00:01",
+    "vendor": "Synology",
+    "name": "nas-01",
+    "hostname": "nas-01.local",
+    "tags": [
+      "storage"
+    ],
+    "reserved": true,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 44,
+    "rtt_ms": 0.5,
+    "ports": [
+      22,
+      445,
+      5000,
+      32400
+    ],
+    "ports_at": 1796851102,
+    "note": "media + backups"
+  },
+  {
+    "ip": "192.0.2.21",
+    "mac": "b8:27:eb:00:00:01",
+    "vendor": "Raspberry Pi",
+    "name": "pi-hole",
+    "hostname": "pi-hole.local",
+    "tags": [
+      "dns"
+    ],
+    "reserved": true,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 39,
+    "rtt_ms": 0.6,
+    "ports": [
+      53,
+      80
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.30",
+    "mac": "00:15:6d:00:00:01",
+    "vendor": "Ubiquiti",
+    "name": "unifi-ap",
+    "hostname": "unifi-ap.local",
+    "tags": [
+      "network"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 33,
+    "rtt_ms": 0.7,
+    "ports": [
+      22,
+      443,
+      8443
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.40",
+    "mac": "5c:aa:fd:00:00:01",
+    "vendor": "Sonos",
+    "name": "living-room-sonos",
+    "hostname": "living-room.local",
+    "tags": [
+      "media"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 28,
+    "rtt_ms": 3.5,
+    "ports": [],
+    "ports_at": null
+  },
+  {
+    "ip": "192.0.2.41",
+    "mac": "24:0a:c4:00:00:01",
+    "vendor": "Espressif",
+    "name": "kitchen-esp",
+    "hostname": null,
+    "tags": [
+      "iot"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 25,
+    "rtt_ms": 7.2,
+    "ports": [],
+    "ports_at": null
+  },
+  {
+    "ip": "192.0.2.42",
+    "mac": "18:68:cb:00:00:01",
+    "vendor": "Hikvision",
+    "name": "garage-cam",
+    "hostname": null,
+    "tags": [
+      "iot",
+      "security"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 31,
+    "rtt_ms": 12.8,
+    "ports": [
+      80,
+      554
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.50",
+    "mac": "c8:48:05:00:00:01",
+    "vendor": "Nintendo",
+    "name": "nintendo-switch",
+    "hostname": null,
+    "tags": [
+      "gaming"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 12,
+    "rtt_ms": 45.3,
+    "ports": [],
+    "ports_at": null
+  },
+  {
+    "ip": "192.0.2.60",
+    "mac": "f4:5c:89:00:00:01",
+    "vendor": "Apple",
+    "name": "work-iphone",
+    "hostname": null,
+    "tags": [
+      "personal"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 18,
+    "rtt_ms": 80.7,
+    "ports": [],
+    "ports_at": null
+  },
+  {
+    "ip": "192.0.2.61",
+    "mac": "68:13:f3:00:00:01",
+    "vendor": "Amazon",
+    "name": "echo-dot",
+    "hostname": null,
+    "tags": [
+      "iot"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 15,
+    "rtt_ms": 22.1,
+    "ports": [],
+    "ports_at": null
+  },
+  {
+    "ip": "192.0.2.80",
+    "mac": "00:17:88:00:00:01",
+    "vendor": "Philips Hue",
+    "name": "hue-bridge",
+    "hostname": null,
+    "tags": [
+      "iot"
+    ],
+    "reserved": false,
+    "online": true,
+    "last_seen": 1796851102,
+    "first_seen": 1795036702,
+    "seen_count": 27,
+    "rtt_ms": 1.9,
+    "ports": [
+      80,
+      443
+    ],
+    "ports_at": 1796851102
+  },
+  {
+    "ip": "192.0.2.70",
+    "mac": "3c:4a:92:00:00:01",
+    "vendor": "HP",
+    "name": "office-printer",
+    "hostname": null,
+    "tags": [
+      "office"
+    ],
+    "reserved": false,
+    "online": false,
+    "last_seen": 1796847547,
+    "first_seen": 1795033147,
+    "seen_count": 20,
+    "rtt_ms": null,
+    "ports": [],
+    "ports_at": null
+  },
+  {
+    "ip": "192.0.2.71",
+    "mac": "18:03:73:00:00:01",
+    "vendor": "Dell",
+    "name": "old-laptop",
+    "hostname": null,
+    "tags": [],
+    "reserved": false,
+    "online": false,
+    "last_seen": 1796678347,
+    "first_seen": 1794863947,
+    "seen_count": 8,
+    "rtt_ms": null,
+    "ports": [],
+    "ports_at": null
+  }
+]

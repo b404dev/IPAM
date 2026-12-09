@@ -1,0 +1,13 @@
+/target
+.env
+
+# Local cache / export data — user-specific, never commit real LAN data.
+/hosts.json
+/hosts.csv
+
+# Debug artifacts.
+/tui_v2_raw.txt
+
+# Python bytecode (pty TUI smoke test).
+__pycache__/
+*.pyc

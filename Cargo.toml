@@ -1,0 +1,31 @@
+[package]
+name = "ipam"
+version = "0.1.0-beta"
+edition = "2021"
+description = "Tiny IPAM: scan your LAN, manage hosts in a TUI or a jq-friendly CLI"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+comfy-table = { version = "7", features = ["custom_styling"] }
+crossterm = "0.28"
+dns-lookup = "2"
+if-addrs = "0.13"
+ipnet = { version = "2", features = ["serde"] }
+unicode-width = "0.2"
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Blocking HTTPS client for the router integration. `rustls-no-provider` +
+# the `ring` crypto provider avoids aws-lc-rs (needs cmake) and native-tls
+# (needs system openssl headers) — both absent in minimal build environments.
+# `rustls-webpki-roots` bundles root certs for the verify_tls=true case;
+# `cookies` preserves the router's session cookies across requests.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "cookies"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[profile.release]
+strip = true
+lto = true

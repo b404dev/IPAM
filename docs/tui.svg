@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="988" height="662" viewBox="0 0 988 662" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13">
+<rect width="988" height="662" rx="12" fill="#10131c"/>
+<circle cx="28" cy="16.0" r="6" fill="#ff5f57"/>
+<circle cx="48" cy="16.0" r="6" fill="#febc2e"/>
+<circle cx="68" cy="16.0" r="6" fill="#28c840"/>
+<text x="494.0" y="20.0" fill="#8a93b3" text-anchor="middle" font-size="12">ipam — synthwave</text>
+<g transform="translate(16,42)"><rect width="936.0" height="578" fill="#262335"/>
+<rect x="70.2" y="0" width="70.2" height="17" fill="#48314f"/>
+<rect x="140.4" y="0" width="117.0" height="17" fill="#35334a"/>
+<rect x="257.4" y="0" width="78.0" height="17" fill="#433f55"/>
+<rect x="335.4" y="0" width="70.2" height="17" fill="#324349"/>
+<rect x="405.59999999999997" y="0" width="70.2" height="17" fill="#35334a"/>
+<rect x="475.8" y="0" width="70.2" height="17" fill="#48403b"/>
+<text x="7.8" y="12.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">◆</text>
+<text x="23.4" y="12.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">i</text>
+<text x="31.2" y="12.5" fill="#bca7e4" font-weight="bold" xml:space="preserve">p</text>
+<text x="39.0" y="12.5" fill="#79d0ed" font-weight="bold" xml:space="preserve">a</text>
+<text x="46.8" y="12.5" fill="#36f9f6" font-weight="bold" xml:space="preserve">m</text>
+<text x="70.2" y="12.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">  hosts  </text>
+<text x="140.4" y="12.5" fill="#848bbd" font-weight="bold" xml:space="preserve">  dhcp    map  </text>
+<text x="257.4" y="12.5" fill="#e0d6ff" font-weight="bold" xml:space="preserve"> 16 hosts </text>
+<text x="335.4" y="12.5" fill="#72f1b8" font-weight="bold" xml:space="preserve"> ● 14 up </text>
+<text x="405.59999999999997" y="12.5" fill="#848bbd" font-weight="bold" xml:space="preserve"> ○ 2 off </text>
+<text x="475.8" y="12.5" fill="#fede5d" font-weight="bold" xml:space="preserve"> ★ 5 res </text>
+<text x="678.6" y="12.5" fill="#848bbd" xml:space="preserve"> scan 47s ago  ⟳ auto  synthwave </text>
+<text x="0.0" y="29.5" fill="#848bbd" xml:space="preserve">╭</text>
+<text x="7.8" y="29.5" fill="#ff7edb" xml:space="preserve"> hosts </text>
+<text x="62.4" y="29.5" fill="#848bbd" xml:space="preserve">───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<rect x="31.2" y="34" width="31.2" height="17" fill="#2b2740"/>
+<rect x="156.0" y="34" width="23.4" height="17" fill="#2b2740"/>
+<rect x="304.2" y="34" width="46.8" height="17" fill="#2b2740"/>
+<rect x="421.2" y="34" width="62.4" height="17" fill="#2b2740"/>
+<rect x="538.1999999999999" y="34" width="31.2" height="17" fill="#2b2740"/>
+<rect x="647.4" y="34" width="39.0" height="17" fill="#2b2740"/>
+<rect x="764.4" y="34" width="31.2" height="17" fill="#2b2740"/>
+<rect x="873.6" y="34" width="23.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="46.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="31.2" y="46.5" fill="#36f9f6" font-weight="bold" xml:space="preserve">IP ▲</text>
+<text x="156.0" y="46.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">MAC</text>
+<text x="304.2" y="46.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">VENDOR</text>
+<text x="421.2" y="46.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">HOSTNAME</text>
+<text x="538.1999999999999" y="46.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">NAME</text>
+<text x="647.4" y="46.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">PORTS</text>
+<text x="764.4" y="46.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">TAGS</text>
+<text x="873.6" y="46.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">RTT</text>
+<text x="928.1999999999999" y="46.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="51" width="920.4" height="17" fill="#34294f"/>
+<text x="0.0" y="63.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="63.5" fill="#ffffff" font-weight="bold" xml:space="preserve">●  192.0.2.1       64:d1:54:00:00:01  MikroTik       gateway        router ★      53,80,443      infra         1.1    </text>
+<text x="928.1999999999999" y="63.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="68" width="920.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="80.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="80.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="80.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.10      bc:24:11:00:00:01  </text>
+<text x="304.2" y="80.5" fill="#848bbd" xml:space="preserve">Proxmox</text>
+<text x="358.8" y="80.5" fill="#e0d6ff" xml:space="preserve">        pve-01.local   </text>
+<text x="538.1999999999999" y="80.5" fill="#36f9f6" xml:space="preserve">pve-01 ★</text>
+<text x="600.6" y="80.5" fill="#e0d6ff" xml:space="preserve">      22,8006        </text>
+<text x="764.4" y="80.5" fill="#36f9f6" xml:space="preserve">infra,proxm…</text>
+<text x="873.6" y="80.5" fill="#72f1b8" xml:space="preserve">0.3</text>
+<text x="928.1999999999999" y="80.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="97.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="97.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="97.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.11      bc:24:11:00:00:02  </text>
+<text x="304.2" y="97.5" fill="#848bbd" xml:space="preserve">Proxmox</text>
+<text x="358.8" y="97.5" fill="#e0d6ff" xml:space="preserve">        pve-02.local   </text>
+<text x="538.1999999999999" y="97.5" fill="#36f9f6" xml:space="preserve">pve-02 ★</text>
+<text x="600.6" y="97.5" fill="#e0d6ff" xml:space="preserve">      22,8006        </text>
+<text x="764.4" y="97.5" fill="#36f9f6" xml:space="preserve">infra,proxm…</text>
+<text x="873.6" y="97.5" fill="#72f1b8" xml:space="preserve">0.4</text>
+<text x="928.1999999999999" y="97.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="102" width="920.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="114.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="114.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="114.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.12      bc:24:11:00:00:03  </text>
+<text x="304.2" y="114.5" fill="#848bbd" xml:space="preserve">Proxmox</text>
+<text x="358.8" y="114.5" fill="#e0d6ff" xml:space="preserve">        pve-03.local   </text>
+<text x="538.1999999999999" y="114.5" fill="#36f9f6" xml:space="preserve">pve-03</text>
+<text x="585.0" y="114.5" fill="#e0d6ff" xml:space="preserve">        22,8006        </text>
+<text x="764.4" y="114.5" fill="#36f9f6" xml:space="preserve">compute</text>
+<text x="873.6" y="114.5" fill="#72f1b8" xml:space="preserve">0.2</text>
+<text x="928.1999999999999" y="114.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="131.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="131.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="131.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.20      00:11:32:00:00:01  </text>
+<text x="304.2" y="131.5" fill="#848bbd" xml:space="preserve">Synology</text>
+<text x="366.59999999999997" y="131.5" fill="#e0d6ff" xml:space="preserve">       nas-01.local   </text>
+<text x="538.1999999999999" y="131.5" fill="#36f9f6" xml:space="preserve">nas-01 ★</text>
+<text x="600.6" y="131.5" fill="#e0d6ff" xml:space="preserve">      22,445,5000,…  </text>
+<text x="764.4" y="131.5" fill="#36f9f6" xml:space="preserve">storage</text>
+<text x="873.6" y="131.5" fill="#72f1b8" xml:space="preserve">0.5</text>
+<text x="928.1999999999999" y="131.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="136" width="920.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="148.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="148.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="148.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.21      b8:27:eb:00:00:01  </text>
+<text x="304.2" y="148.5" fill="#848bbd" xml:space="preserve">Raspberry Pi</text>
+<text x="397.8" y="148.5" fill="#e0d6ff" xml:space="preserve">   pi-hole.local  </text>
+<text x="538.1999999999999" y="148.5" fill="#36f9f6" xml:space="preserve">pi-hole ★</text>
+<text x="608.4" y="148.5" fill="#e0d6ff" xml:space="preserve">     53,80          </text>
+<text x="764.4" y="148.5" fill="#36f9f6" xml:space="preserve">dns</text>
+<text x="873.6" y="148.5" fill="#72f1b8" xml:space="preserve">0.6</text>
+<text x="928.1999999999999" y="148.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="165.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="165.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="165.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.30      00:15:6d:00:00:01  </text>
+<text x="304.2" y="165.5" fill="#848bbd" xml:space="preserve">Ubiquiti</text>
+<text x="366.59999999999997" y="165.5" fill="#e0d6ff" xml:space="preserve">       unifi-ap.loc…  </text>
+<text x="538.1999999999999" y="165.5" fill="#36f9f6" xml:space="preserve">unifi-ap</text>
+<text x="600.6" y="165.5" fill="#e0d6ff" xml:space="preserve">      22,443,8443    </text>
+<text x="764.4" y="165.5" fill="#36f9f6" xml:space="preserve">network</text>
+<text x="873.6" y="165.5" fill="#72f1b8" xml:space="preserve">0.7</text>
+<text x="928.1999999999999" y="165.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="170" width="920.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="182.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="182.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="182.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.40      5c:aa:fd:00:00:01  </text>
+<text x="304.2" y="182.5" fill="#848bbd" xml:space="preserve">Sonos</text>
+<text x="343.2" y="182.5" fill="#e0d6ff" xml:space="preserve">          living-room.…  </text>
+<text x="538.1999999999999" y="182.5" fill="#36f9f6" xml:space="preserve">living-room…</text>
+<text x="631.8" y="182.5" fill="#e0d6ff" xml:space="preserve">  —              </text>
+<text x="764.4" y="182.5" fill="#36f9f6" xml:space="preserve">media</text>
+<text x="873.6" y="182.5" fill="#fede5d" xml:space="preserve">3.5</text>
+<text x="928.1999999999999" y="182.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="199.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="199.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="199.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.41      24:0a:c4:00:00:01  </text>
+<text x="304.2" y="199.5" fill="#848bbd" xml:space="preserve">Espressif</text>
+<text x="538.1999999999999" y="199.5" fill="#36f9f6" xml:space="preserve">kitchen-esp</text>
+<text x="624.0" y="199.5" fill="#e0d6ff" xml:space="preserve">   —              </text>
+<text x="764.4" y="199.5" fill="#36f9f6" xml:space="preserve">iot</text>
+<text x="873.6" y="199.5" fill="#848bbd" xml:space="preserve">7.2</text>
+<text x="928.1999999999999" y="199.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="204" width="920.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="216.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="216.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="216.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.42      18:68:cb:00:00:01  </text>
+<text x="304.2" y="216.5" fill="#848bbd" xml:space="preserve">Hikvision</text>
+<text x="538.1999999999999" y="216.5" fill="#36f9f6" xml:space="preserve">garage-cam</text>
+<text x="616.1999999999999" y="216.5" fill="#e0d6ff" xml:space="preserve">    80,554         </text>
+<text x="764.4" y="216.5" fill="#36f9f6" xml:space="preserve">iot,security</text>
+<text x="873.6" y="216.5" fill="#848bbd" xml:space="preserve">12.8</text>
+<text x="928.1999999999999" y="216.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="233.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="233.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="233.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.50      c8:48:05:00:00:01  </text>
+<text x="304.2" y="233.5" fill="#848bbd" xml:space="preserve">Nintendo</text>
+<text x="538.1999999999999" y="233.5" fill="#36f9f6" xml:space="preserve">nintendo-sw…</text>
+<text x="631.8" y="233.5" fill="#e0d6ff" xml:space="preserve">  —              </text>
+<text x="764.4" y="233.5" fill="#36f9f6" xml:space="preserve">gaming</text>
+<text x="873.6" y="233.5" fill="#848bbd" xml:space="preserve">45.3</text>
+<text x="928.1999999999999" y="233.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="238" width="920.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="250.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="250.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="250.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.60      f4:5c:89:00:00:01  </text>
+<text x="304.2" y="250.5" fill="#848bbd" xml:space="preserve">Apple</text>
+<text x="538.1999999999999" y="250.5" fill="#36f9f6" xml:space="preserve">work-iphone</text>
+<text x="624.0" y="250.5" fill="#e0d6ff" xml:space="preserve">   —              </text>
+<text x="764.4" y="250.5" fill="#36f9f6" xml:space="preserve">personal</text>
+<text x="873.6" y="250.5" fill="#848bbd" xml:space="preserve">80.7</text>
+<text x="928.1999999999999" y="250.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="267.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="267.5" fill="#72f1b8" xml:space="preserve">●</text>
+<text x="15.6" y="267.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.61      68:13:f3:00:00:01  </text>
+<text x="304.2" y="267.5" fill="#848bbd" xml:space="preserve">Amazon</text>
+<text x="538.1999999999999" y="267.5" fill="#36f9f6" xml:space="preserve">echo-dot</text>
+<text x="600.6" y="267.5" fill="#e0d6ff" xml:space="preserve">      —              </text>
+<text x="764.4" y="267.5" fill="#36f9f6" xml:space="preserve">iot</text>
+<text x="873.6" y="267.5" fill="#848bbd" xml:space="preserve">22.1</text>
+<text x="928.1999999999999" y="267.5" fill="#848bbd" xml:space="preserve">│</text>
+<rect x="7.8" y="272" width="920.4" height="17" fill="#2b2740"/>
+<text x="0.0" y="284.5" fill="#848bbd" xml:space="preserve">│○</text>
+<text x="15.6" y="284.5" fill="#e0d6ff" xml:space="preserve">  192.0.2.70      3c:4a:92:00:00:01  </text>
+<text x="304.2" y="284.5" fill="#848bbd" xml:space="preserve">HP</text>
+<text x="538.1999999999999" y="284.5" fill="#36f9f6" xml:space="preserve">office-prin…</text>
+<text x="631.8" y="284.5" fill="#e0d6ff" xml:space="preserve">  —              </text>
+<text x="764.4" y="284.5" fill="#36f9f6" xml:space="preserve">office</text>
+<text x="873.6" y="284.5" fill="#848bbd" xml:space="preserve">—</text>
+<text x="928.1999999999999" y="284.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="301.5" fill="#848bbd" xml:space="preserve">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="0.0" y="318.5" fill="#848bbd" xml:space="preserve">╭</text>
+<text x="7.8" y="318.5" fill="#ff7edb" xml:space="preserve"> details — y copy · Y copy as </text>
+<text x="241.79999999999998" y="318.5" fill="#848bbd" xml:space="preserve">────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="0.0" y="335.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="335.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">ip         </text>
+<text x="93.6" y="335.5" fill="#e0d6ff" xml:space="preserve">192.0.2.1                                                                                                  </text>
+<text x="928.1999999999999" y="335.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="352.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="352.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">mac        </text>
+<text x="93.6" y="352.5" fill="#e0d6ff" xml:space="preserve">64:d1:54:00:00:01  (MikroTik)                                                                              </text>
+<text x="928.1999999999999" y="352.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="369.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="369.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">status     </text>
+<text x="93.6" y="369.5" fill="#e0d6ff" xml:space="preserve">online ●  1.10 ms                                                                                          </text>
+<text x="928.1999999999999" y="369.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="386.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="386.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">ports      </text>
+<text x="93.6" y="386.5" fill="#e0d6ff" xml:space="preserve">53/dns  80/http  443/https                                                                                 </text>
+<text x="928.1999999999999" y="386.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="403.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="403.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">name       </text>
+<text x="93.6" y="403.5" fill="#e0d6ff" xml:space="preserve">router                                                                                                     </text>
+<text x="928.1999999999999" y="403.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="420.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="420.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">hostname   </text>
+<text x="93.6" y="420.5" fill="#e0d6ff" xml:space="preserve">gateway                                                                                                    </text>
+<text x="928.1999999999999" y="420.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="437.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="437.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">tags       </text>
+<text x="93.6" y="437.5" fill="#e0d6ff" xml:space="preserve">infra                                                                                                      </text>
+<text x="928.1999999999999" y="437.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="454.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="454.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">note       </text>
+<text x="93.6" y="454.5" fill="#e0d6ff" xml:space="preserve">—                                                                                                          </text>
+<text x="928.1999999999999" y="454.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="471.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="471.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">reserved   </text>
+<text x="93.6" y="471.5" fill="#e0d6ff" xml:space="preserve">yes ★                                                                                                      </text>
+<text x="928.1999999999999" y="471.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="488.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="488.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">source     </text>
+<text x="93.6" y="488.5" fill="#e0d6ff" xml:space="preserve">—                                                                                                          </text>
+<text x="928.1999999999999" y="488.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="505.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="505.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">synced     </text>
+<text x="93.6" y="505.5" fill="#e0d6ff" xml:space="preserve">—                                                                                                          </text>
+<text x="928.1999999999999" y="505.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="522.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="7.8" y="522.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">observed   </text>
+<text x="93.6" y="522.5" fill="#e0d6ff" xml:space="preserve">—                                                                                                          </text>
+<text x="928.1999999999999" y="522.5" fill="#848bbd" xml:space="preserve">│</text>
+<text x="0.0" y="539.5" fill="#848bbd" xml:space="preserve">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<rect x="0.0" y="544" width="936.0" height="17" fill="#46304d"/>
+<text x="0.0" y="556.5" fill="#ff7edb" xml:space="preserve"> ℹ press s to scan · ? for help</text>
+<text x="7.8" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">s</text>
+<text x="15.6" y="573.5" fill="#e0d6ff" xml:space="preserve"> scan</text>
+<text x="54.6" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="78.0" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">⇥</text>
+<text x="85.8" y="573.5" fill="#e0d6ff" xml:space="preserve"> view</text>
+<text x="124.8" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="148.2" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">/</text>
+<text x="156.0" y="573.5" fill="#e0d6ff" xml:space="preserve"> filter</text>
+<text x="210.6" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="234.0" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">e</text>
+<text x="241.79999999999998" y="573.5" fill="#e0d6ff" xml:space="preserve"> edit</text>
+<text x="280.8" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="304.2" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">r</text>
+<text x="312.0" y="573.5" fill="#e0d6ff" xml:space="preserve"> reserve</text>
+<text x="374.4" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="397.8" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">d</text>
+<text x="405.59999999999997" y="573.5" fill="#e0d6ff" xml:space="preserve"> forget</text>
+<text x="460.2" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="483.59999999999997" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">p</text>
+<text x="491.4" y="573.5" fill="#e0d6ff" xml:space="preserve"> ports</text>
+<text x="538.1999999999999" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="561.6" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">w</text>
+<text x="569.4" y="573.5" fill="#e0d6ff" xml:space="preserve"> wake</text>
+<text x="608.4" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="631.8" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">y</text>
+<text x="639.6" y="573.5" fill="#e0d6ff" xml:space="preserve"> copy</text>
+<text x="678.6" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="702.0" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">i</text>
+<text x="709.8" y="573.5" fill="#e0d6ff" xml:space="preserve"> net</text>
+<text x="741.0" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="764.4" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">?</text>
+<text x="772.1999999999999" y="573.5" fill="#e0d6ff" xml:space="preserve"> help</text>
+<text x="811.1999999999999" y="573.5" fill="#848bbd" xml:space="preserve"> │ </text>
+<text x="834.6" y="573.5" fill="#ff7edb" font-weight="bold" xml:space="preserve">q</text>
+<text x="842.4" y="573.5" fill="#e0d6ff" xml:space="preserve"> quit       </text></g>
+</svg>
