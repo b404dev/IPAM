@@ -86,13 +86,19 @@ def screens(raw, rows=ROWS, cols=COLS):
 
 
 class Session:
-    def __init__(self, binary, rows=ROWS, cols=COLS, env=None):
+    def __init__(self, binary, rows=ROWS, cols=COLS, env=None, dismiss_splash=True):
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
             os.execvpe(binary, [binary, "--theme", "midnight"], env or os.environ)
         fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))
         self.out = b""
         self.drain(1)
+        # Startup splash is showing until a key/click or ~2.5s timeout; the
+        # first keystroke is swallowed dismissing it, so dismiss it here or
+        # every session's first real key (s/g/q/...) would be eaten.
+        self.splash = self.text(rows, cols)
+        if dismiss_splash:
+            self.send(b" ", 0.4)  # space would select a host if splash were gone
 
     def drain(self, sec):
         end = time.time() + sec
@@ -139,6 +145,7 @@ def main():
 
     # --- Session A: the full feature tour at 130x34 ---
     a = Session(binary, env=env)
+    checks["startup splash"] = "press any key" in a.splash and "█" in a.splash
     a.send(b"s", 12)                                   # scan
     t = a.text()
     checks["scan gauge"] = "scanning" in t
@@ -254,6 +261,14 @@ def main():
     t = d.text(rows=24, cols=80)
     checks["keybar 80col keeps help+quit"] = "? help" in t and "q quit" in t
     d.close()
+
+    # --- Session E: splash auto-dismisses after its ~2.5s TTL, no key needed ---
+    e = Session(binary, env=env, dismiss_splash=False)
+    checks["splash shown at startup"] = "press any key" in e.splash
+    e.drain(2.6)
+    last = e.text().split("\n#####\n")[-1]
+    checks["splash auto-dismiss"] = "press any key" not in last and "q quit" in last
+    e.close()
 
     shutil.rmtree(sandbox, ignore_errors=True)
     failed = False

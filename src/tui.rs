@@ -30,12 +30,17 @@ use crate::model::{Cache, Host};
 use crate::net;
 use crate::output::{ago, dwidth, ellipsize};
 use crate::scan::{self, ScanEvent};
+use crate::splash;
 use crate::store;
 use crate::theme::{self, mix, Theme, THEMES};
 use crate::virgin;
 
 const SPINNER: &[&str] = &["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 const TOAST_TTL: Duration = Duration::from_secs(8);
+/// Startup splash lifetime: any key/click dismisses it sooner.
+const SPLASH_TTL: Duration = Duration::from_millis(2_500);
+/// Drop-shadow offset (columns) for the splash logo; see `splash_art_lines`.
+const SPLASH_SHADOW_DX: usize = 2;
 
 pub fn run(theme_override: Option<&str>) -> Result<()> {
     // Validate --theme before entering the alternate screen, so a bad flag
@@ -86,6 +91,9 @@ fn event_loop(
         // Errors are sticky — a missed "save failed" is data loss.
         if app.status_at.elapsed() > TOAST_TTL && app.status.1 != Toast::Err {
             app.status.0.clear();
+        }
+        if app.splash && app.splash_at.elapsed() >= SPLASH_TTL {
+            app.splash = false;
         }
         terminal.draw(|f| ui(f, &mut app))?;
         if event::poll(Duration::from_millis(80))? {
@@ -358,6 +366,9 @@ struct App {
     status_at: Instant,
     tick: usize,
     quit: bool,
+    /// Startup splash is showing (first key/click or `SPLASH_TTL` hides it).
+    splash: bool,
+    splash_at: Instant,
 }
 
 impl App {
@@ -433,6 +444,8 @@ impl App {
             status_at: Instant::now(),
             tick: 0,
             quit: false,
+            splash: true,
+            splash_at: Instant::now(),
         }
     }
 
@@ -623,6 +636,17 @@ impl App {
     }
 
     fn on_mouse(&mut self, m: MouseEvent) {
+        if self.splash {
+            // A click (or wheel tick) only dismisses the splash; the table
+            // hasn't rendered yet, so there is nothing to act on anyway.
+            if matches!(
+                m.kind,
+                MouseEventKind::Down(_) | MouseEventKind::ScrollUp | MouseEventKind::ScrollDown
+            ) {
+                self.splash = false;
+            }
+            return;
+        }
         if self.help
             || self.edit.is_some()
             || self.picker.is_some()
@@ -678,6 +702,12 @@ impl App {
         let ctrl = key.modifiers.contains(KeyModifiers::CONTROL);
         if ctrl && key.code == KeyCode::Char('c') {
             self.quit = true;
+            return;
+        }
+        if self.splash {
+            // First keypress at startup just dismisses the splash (it's
+            // swallowed, so e.g. a fast `s` doesn't also start a scan).
+            self.splash = false;
             return;
         }
         // Overlay priority: password > confirm > help > picker > copy-menu > edit > net > filter > global.
@@ -1808,6 +1838,11 @@ fn ui(f: &mut Frame, app: &mut App) {
     let base = Style::new().bg(t.bg).fg(t.fg);
     f.render_widget(Block::default().style(base), f.area());
 
+    if app.splash {
+        render_splash(f, app, &t, f.area());
+        return;
+    }
+
     let scanning = app.progress.is_some();
     let filter_line = app.filter_mode || !app.filter.is_empty();
     let chunks = Layout::vertical([
@@ -1957,6 +1992,210 @@ fn auto_badge(app: &App, t: &Theme) -> Span<'static> {
         )
     } else {
         Span::styled(" ⟳ auto ", Style::new().fg(t.muted))
+    }
+}
+
+/// Logo rows with simple top-lighting and (on the wide block font) a drop
+/// shadow: the art is drawn twice — a dim copy offset
+/// `(SPLASH_SHADOW_DX, 1)` behind, and the themed gradient on top
+/// (lightened near the top edge, darkened at the baseline). The shadow is
+/// masked to the exterior of the silhouette (flood-filled from the
+/// border), so it never falls inside enclosed letter counters. It is
+/// skipped for the compact thin-stroke art, where ghost glyphs in the
+/// notches would read as duplicate letterforms. Every line is padded to
+/// the same width so the centered paragraph keeps the shadow registered
+/// under the art.
+fn splash_art_lines(art: &[String], t: &Theme, shadow: bool) -> Vec<Line<'static>> {
+    let grid: Vec<Vec<char>> = art.iter().map(|l| l.chars().collect()).collect();
+    let h = grid.len();
+    let w = grid.first().map_or(0, |r| r.len());
+    // Exterior mask: blank cells reachable from the border of the padded
+    // grid without crossing a solid glyph cell.
+    let pad = SPLASH_SHADOW_DX + 2;
+    let (pw, ph) = (w + 2 * pad, h + 2 * pad);
+    let mut solid = vec![vec![false; pw]; ph];
+    for y in 0..h {
+        for x in 0..w {
+            if grid[y].get(x).copied().unwrap_or(' ') != ' ' {
+                solid[y + pad][x + pad] = true;
+            }
+        }
+    }
+    let mut exterior = vec![vec![false; pw]; ph];
+    let mut stack: Vec<(usize, usize)> = vec![(0, 0)];
+    exterior[0][0] = true;
+    while let Some((cx, cy)) = stack.pop() {
+        for (nx, ny) in [
+            (cx + 1, cy),
+            (cx.saturating_sub(1), cy),
+            (cx, cy + 1),
+            (cx, cy.saturating_sub(1)),
+        ] {
+            if nx < pw && ny < ph && !solid[ny][nx] && !exterior[ny][nx] {
+                exterior[ny][nx] = true;
+                stack.push((nx, ny));
+            }
+        }
+    }
+    let ghost_fg = mix(t.accent2, t.bg, 0.55);
+    let dx = if shadow { SPLASH_SHADOW_DX } else { 0 };
+    let rows = if shadow { h + 1 } else { h };
+    let mut out = Vec::with_capacity(rows);
+    for y in 0..rows {
+        let mut spans: Vec<Span<'static>> = Vec::with_capacity(w + dx);
+        for x in 0..w + dx {
+            let main = if y < h {
+                grid[y].get(x).copied().unwrap_or(' ')
+            } else {
+                ' '
+            };
+            // Shadow only outside the silhouette: interior counters are not
+            // exterior, so the ghost never fills them.
+            let ghost = if shadow && y > 0 && x >= SPLASH_SHADOW_DX && exterior[y + pad][x + pad] {
+                grid[y - 1]
+                    .get(x - SPLASH_SHADOW_DX)
+                    .copied()
+                    .unwrap_or(' ')
+            } else {
+                ' '
+            };
+            if main != ' ' {
+                let tx = if w <= 1 {
+                    0.0
+                } else {
+                    x as f32 / (w - 1) as f32
+                };
+                let base = mix(t.accent, t.accent2, tx);
+                let fg = if y + 1 == h {
+                    mix(base, t.bg, 0.25)
+                } else if y == 0 {
+                    mix(base, t.fg, 0.22)
+                } else if y == 1 {
+                    mix(base, t.fg, 0.10)
+                } else {
+                    base
+                };
+                spans.push(Span::styled(
+                    main.to_string(),
+                    Style::new().fg(fg).add_modifier(Modifier::BOLD),
+                ));
+            } else if ghost != ' ' {
+                spans.push(Span::styled(ghost.to_string(), Style::new().fg(ghost_fg)));
+            } else {
+                spans.push(Span::raw(" "));
+            }
+        }
+        out.push(Line::from(spans));
+    }
+    out
+}
+
+/// Full-screen startup splash: block-letter logo (gradient, drop shadow,
+/// top-lighting), a circuit-trace rule under it, tagline, version/theme/
+/// counts line, dismiss hint, and a thin countdown gauge for the
+/// auto-dismiss. Any key/click hides it sooner (handled in
+/// `on_key`/`on_mouse`). On terminals too narrow for the art it degrades to
+/// the gradient wordmark.
+fn render_splash(f: &mut Frame, app: &App, t: &Theme, area: Rect) {
+    let mut lines: Vec<Line<'static>> = Vec::new();
+    let art = splash::art_for_width(area.width);
+    let main_w = art
+        .as_ref()
+        .and_then(|a| a.first())
+        .map_or(0, |l| dwidth(l));
+    // Drop shadow only on the wide block font (see `splash_art_lines`).
+    let shadow = main_w > 40;
+    let art_w = if shadow {
+        main_w + SPLASH_SHADOW_DX
+    } else {
+        main_w
+    };
+    if let Some(art) = &art {
+        lines.extend(splash_art_lines(art, t, shadow));
+    } else {
+        lines.push(Line::from(gradient("◆ ipam ◆", t.accent, t.accent2)));
+    }
+    lines.push(Line::from(""));
+    let rule_w = art_w.max(21).min(area.width as usize);
+    lines.push(Line::from(Span::styled(
+        splash::rule(rule_w),
+        Style::new().fg(t.accent2),
+    )));
+    lines.push(Line::from(Span::styled(
+        ellipsize(splash::TAGLINE, area.width as usize),
+        Style::new().fg(t.fg).add_modifier(Modifier::BOLD),
+    )));
+    lines.push(Line::from(""));
+
+    let live: Vec<&Host> = app.cache.hosts.values().filter(|h| !h.forgotten).collect();
+    let hosts = live.len();
+    let up = live.iter().filter(|h| h.online).count();
+    let info: Vec<Span<'static>> = vec![
+        Span::styled(
+            format!("v{}", env!("CARGO_PKG_VERSION")),
+            Style::new().fg(t.accent2).add_modifier(Modifier::BOLD),
+        ),
+        Span::styled("  ·  ", Style::new().fg(t.muted)),
+        Span::styled(t.name.to_string(), Style::new().fg(t.accent)),
+        Span::styled(
+            format!("  ·  {hosts} hosts · {up} up"),
+            Style::new().fg(t.muted),
+        ),
+    ];
+    let info_w: usize = info.iter().map(|s| dwidth(&s.content)).sum();
+    if info_w <= area.width as usize {
+        lines.push(Line::from(info));
+    } else {
+        let plain: String = info.iter().map(|s| &*s.content).collect();
+        lines.push(Line::from(Span::styled(
+            ellipsize(&plain, area.width as usize),
+            Style::new().fg(t.muted),
+        )));
+    }
+    lines.push(Line::from(Span::styled(
+        ellipsize(splash::HINT, area.width as usize),
+        Style::new().fg(t.muted),
+    )));
+
+    // Center the block vertically; a shorter terminal just shows its top.
+    let text_h = lines.len() as u16;
+    let total_h = text_h + 2; // blank row + countdown gauge
+    let y = area.y + area.height.saturating_sub(total_h) / 2;
+    let block = Rect {
+        x: area.x,
+        y,
+        width: area.width,
+        height: total_h.min(area.height),
+    };
+    let text_area = Rect {
+        height: text_h.min(block.height),
+        ..block
+    };
+    f.render_widget(
+        Paragraph::new(lines).alignment(Alignment::Center),
+        text_area,
+    );
+
+    if block.height > text_h {
+        let gw = u16::try_from(art_w.max(24))
+            .unwrap_or(u16::MAX)
+            .min(area.width.saturating_sub(4))
+            .max(1);
+        let ratio = (app.splash_at.elapsed().as_millis() as f64 / SPLASH_TTL.as_millis() as f64)
+            .clamp(0.0, 1.0);
+        let gauge = Gauge::default()
+            .ratio(ratio)
+            .label("")
+            .gauge_style(Style::new().fg(t.accent).bg(t.alt_bg));
+        f.render_widget(
+            gauge,
+            Rect {
+                x: area.x + (area.width - gw) / 2,
+                y: block.y + text_h + 1,
+                width: gw,
+                height: 1,
+            },
+        );
     }
 }
 
