@@ -10,6 +10,7 @@ mod model;
 mod net;
 mod output;
 mod scan;
+mod splash;
 mod store;
 mod theme;
 mod tls;

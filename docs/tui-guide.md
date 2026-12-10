@@ -4,6 +4,11 @@ The terminal UI is ipam's front door: one screen, every action a keystroke or
 a click away. Launch it with `ipam` (or `ipam tui`), or pass a theme up front
 with `ipam --theme synthwave`.
 
+On launch a splash screen shows the block-letter logo, version, theme, and
+cached host counts for a moment — press any key or click to dismiss it at
+once (that first keypress is swallowed), or it disappears by itself after
+about 2.5 seconds (`ctrl-c` still quits straight away).
+
 ## Layout
 
 Top to bottom, the screen is:
